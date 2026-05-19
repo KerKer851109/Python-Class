@@ -7,6 +7,10 @@ Created on Mon May 18 15:07:22 2026
 x = 1
 #20260518
 #輸出
+'''
+\n換行
+\r切到行首，同時清除前面字串
+'''
 print('1.輸出')
 print('my first python PG')
 '''
@@ -39,12 +43,41 @@ print('')
 #同行宣告方式，逗號或是分號
 #輸出變數，同第一項輸出之3
 a = 10 ; b = 20
-c,d = 30, 40
 print('4.變數輸出')
 print(f"a的變數值 = {a}, b的變數值 = ",b)
+c,d,e = 30, 40, 50
+p = c + d + e + 100
+print('p = ',p)
+print('')
+
+#執行期錯誤
+print('5.執行期錯誤')
+'''
+--TypeError: unsupported operand type(s) for +: 'int' and 'str'--
+def:+號無法使用在int和str之間
+ex:
+    a = 123
+    b = 'Something'
+    c = a + b //報錯
+'''
 print('')
 
 
 
 
-    
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
