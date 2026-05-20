@@ -177,6 +177,74 @@ if r >= 0 :
 else :
     print('不可為負數')  
 
+    
+#----------------------------------
+#0520
+#輸入考試成績判斷成績評比
+d = eval(input('請輸入成績:'))
+if d > 100:
+    print('重新輸入')
+elif d >= 90:
+    print('優等')
+elif d >= 80 :
+    print('甲等')
+elif d >= 70 :
+    print('乙等')
+elif d >= 60 :
+    print('丙等')
+else :
+    print('不及格')
+    
+#巢狀
+d = eval(input('請輸入成績:'))
+if d > 100:
+    print('重新輸入')
+else :
+    if d >= 90:
+        print('優等')
+    else :
+        if d >= 80 :
+            print('甲等')
+        else :
+            if d >= 70 :
+                print('乙等')
+            else :
+                if d >= 60 :
+                    print('丙等')
+                else:
+                    print('不及格')
+
+#奇偶判斷
+n = eval(input('請輸入數值:'))
+if n%2 == 0:
+    print('偶數')
+else:
+    print('奇數')
+
+
+#迴圈
+for i in range(18,11,-1):
+    print(i)
+
+#連續家法
+j = 0
+for i in range(101):
+    j += i
+print(j)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
