@@ -221,7 +221,8 @@ if n%2 == 0:
 else:
     print('奇數')
 
-
+#==================================================
+#0520
 #迴圈
 for i in range(18,11,-1):
     print(i)
@@ -232,16 +233,182 @@ for i in range(101):
     j += i
 print(j)
 
+#指定連續家法
+n = eval(input('輸入數值'))
+j = 0
+for i in range(n+1):
+    j += i
+print(j)
+
+#指定連續家法
+n0 = eval(input('輸入起始數值'))
+nn = eval(input('輸入終止數值'))
+n = eval(input('輸入公差'))
+if n == 0:
+    print('公差不得為0')
+else:
+    j = 0
+    for i in range(n0,nn+1,n):
+        j += i
+    print(j)
+
+#----------------------------------------
+#公差不為1
+num = 0
+for i in range(4,95,9):
+    num += i
+for i in range(9,100,9):
+    num += i
+print(num)
+
+num = 0
+for i in range(4,95,9):
+    num = num + i + i + 5
+print(num)
+
+
+#----------------------------------------
+#圖形
+#正三角
+#靠左倒三角
+for i in range(5):
+    c = ''
+    for j in range(5 - i):
+        c += '*'
+    for j in range(i):
+        c += ' '
+    print(c)
+
+#靠右倒三角
+for i in range(5):
+    c = ''
+    for j in range(i):
+        c += ' '
+    for j in range(5 - i):
+        c += '*'    
+    print(c)
+
+#靠左正三角
+for i in range(5):
+    c = ''
+    for j in range(i):
+        c += '*'
+    for j in range(5 - i):
+        c += ' '    
+    print(c)
+    
+#靠右正三角
+for i in range(5):
+    c = ''
+    for j in range(5-i):
+        c += ' '
+    for j in range(i):
+        c += '*'
+    print(c)
 
 
 
+#---------------------------------------
+#while
+#1+2+3+..+100
+sum,b = 0,1
+while b <= 100:
+    sum += b
+    b+=1
+print(sum)
+
+#自訂中斷點，起始值
+c = int(input('輸入終值'))
+b = int(input('輸入起始值'))
+sum = 0
+while b <= c:
+    sum += b
+    b+=1
+print(sum)
+
+#4+9+13+18+22+.....+94+99
+sum,b = 0,4
+while b <= 95:
+    sum = sum + b + b + 5
+    b+=9
+print(sum)
+
+#----------------------------------------
+#while
+'''
+while操作輸入成績
+*輸入-1結束
+*輸入不合法成績結束
+*不合法要求重新輸入
+'''
+sum = 0
+num = 0
+while 1:
+    c = int(input('輸入成積(輸入-1結束)'))
+    if c == -1:
+        print('輸入完畢')
+        #print('本次考生數量:'+ str(num) +'，總分:'+ str(sum) +'，平均:', str(sum/num))
+        print('本次考生數量:%d，總分:%d，平均:%d' % (num,sum,sum/num))
+        break
+    sum += c
+    num += 1
+
+#while改版
+sum = 0
+num = 0
+avg = 0
+while 1:
+    c = int(input('輸入成積(輸入-1結束)'))
+    if c == -1:
+        if num > 0:avg = sum/num        
+        print('輸入完畢')
+        #print('本次考生數量:'+ str(num) +'，總分:'+ str(sum) +'，平均:', str(sum/num))
+        print('本次考生數量:%d，總分:%d，平均:%d' % (num,sum,avg))
+        break
+    if c < 0 or c > 100:
+        print('不合法重新')
+        continue
+    
+    sum += c
+    num += 1
+
+#While失敗重複登入
+x = 0
+while 1:
+    if(input('password:') == '1109'):
+        print('成功')
+        break
+    else:
+        print('錯誤')
+print('end')    
+
+#==============================================================
+#0520習題
+'''
+*輸入年齡計算票價如下:
+    假設票價為100元
+    小於包含6y或大於70，2折
+    7~12 或 60~69 5折
+    其餘原價
+'''
+tp = 100
+ag = eval(input('請輸入年齡'))
+if ag <= 6 or ag >= 70:
+    tp = tp * 0.2
+else:
+    if ag <= 12 or ag >= 60:
+        tp = tp * 0.5
+print('年齡:%d，票價為:%d' % (ag,tp))
 
 
 
-
-
-
-
+#-------------------------------------
+#乘法表
+for i in range(1,10):
+    c = ''
+    for j in range(1,10):
+        c += str(i) + '*' + str(j) + '=' + str(i*j) + ' '
+    print(c)
 
 
 
