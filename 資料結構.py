@@ -268,7 +268,241 @@ for a in range(rows):
     for b in range(cols):
         print('lst[%d][%d] = %3d' % (a, b, lst[a][b]))
 
-#%%
+#練
+lst = ['apple','orange','banana','kiwi']
+
+cont = 0
+for i in lst:
+    cont += 1
+    #print('list[',cont,']',' = ',i)
+    print('lst[%d]=%s' % (cont,i))
+
+#len = lst索引
+for j in range(len(lst)):
+    #print('list[',cont,']',' = ',i)
+    print('lst[%d]=%s' % (j,lst[j]))
+    
+#%%Tup
+'''
+Tuple
+List不同點
+    *元素資料不可改
+'''
+
+
+num = (10,20,30,40,50)
+fruit = ('orange','apple','banana')
+#if tup only 1 el ，必後面加逗號
+tup1 = (100,)
+print(num[0])
+print(num[4])
+print(fruit[0])
+print(fruit[2])
+print(tup1[0])
+
+#不可修改
+tup1 = (1,2,3,4,5)
+tup2 = (1,'香蕉',True)
+tup3 = ('蘋果','香蕉','橘子')
+print(tup3[1])
+#error:數組資料不可更改
+#tup3[1] = '葡萄'
+
+#[]可以生成串列
+lst = [x for x in range(1,6)]
+print(lst)
+tup4 = tuple([x for x in range(1,6)])
+print(tup4)
+for a in tup4:
+    print(a,end='')
+
+#============================================================
+data = (('香蕉', 2, 34), ('芭樂', 3, 28), ('水梨', 2, 50))
+total = []
+print ('品  名\t數  量\t單  價\t小  計')
+for t1 in data: 
+    name,s1,s2 = t1
+    total.append(s1 * s2)
+    print(f'{name:>4}{s1:8}{s2:8}{total[-1]:8}')
+print(f'總  計:{sum(total):23}')
+
+#%%f字串輸出
+'''
+score
+'''
+score = 85
+print(f'你的成績為{score}分')
+#格式化
+print(f'你的成績為{score:5d}分')
+avg = 86.6666666666666
+print(f'平均成績:{avg:.2f}')
+
+#
+a,b = 10,20
+print(f'{a} + {b} = {a+b}')
+
+#<靠左，>靠右
+name = 'Amy'
+print(f'{name:<10}分')
+
+#置中
+title = '成績單'
+print(f'{title:^20}')
+
+#補0
+num = 7
+print(f'學生編號:{num:03d}')
+print(f'學生編號:{num:0>3}')
+money = 1234567
+print(f'金額:{money:,}')
+
+#
+name1 = 'Amy'
+score1 = 95
+name2 = 'Bob'
+score2 = 10
+print(f'{'姓名':<8}{'成績':<5}')
+print(f'{name1:<10}{score1:<5}')
+print(f'{name2:<10}{score2:<5}')
+
+
+
+#%%習題5~9
+'''
+#-------------------------------------------------------
+
+【習題5】：
+請建立以下成績串列：
+scores = [80, 55, 90, 45, 70, 60]
+請統計有幾位學生及格。
+及格條件：60 分以上。
+'''
+
+scores = [80, 55, 90, 45, 70, 60]
+sum = 0
+for st in scores:
+    if st > 60:
+        sum +=1
+print(f'共有{sum}位及格')
+
+
+'''
+#-------------------------------------------------------
+
+【習題6】：
+請建立以下成績串列：
+scores = [80, 55, 90, 45, 70, 60]
+請將所有及格成績放入新的串列 pass_scores。
+'''
+
+pass_scores = []
+for st in scores:
+    if st > 60:
+        pass_scores.append(st)
+print(pass_scores)
+
+'''
+#-------------------------------------------------------
+
+【習題7】：
+請設計一個程式，讓使用者可以一直輸入成績，直到輸入 -1 結束。
+請將有效成績存入串列 scores。
+最後輸出：
+所有成績
+人數
+總分
+平均
+
+【習題8】：
+延續上一題，請加入成績範圍檢查：
+輸入 -1 結束
+成績必須是 0～100
+不合法的成績不加入串列
+最後輸出所有有效成績與平均
+
+'''
+
+ClassScores = []
+num,sum,avg = 0,0,0
+while True:
+    x = int(input('輸入成績:'))
+    
+    if x == -1:
+        break
+    if x < 0 or x > 100:
+        print('請輸入有效數字')
+        continue
+    
+    ClassScores.append(x)
+    num += 1
+    sum += x
+    if num > 1:
+        avg = sum/num
+#所有成績
+print('所有成績:',ClassScores)
+print(f'人數:{num},總分:{sum},平均:{avg}')
+
+'''
+#-------------------------------------------------------
+
+【習題9】：
+請建立一個完整的班級成績分析程式。
+使用者可以一直輸入學生成績，輸入 -1 結束。
+規則：
+成績必須是 0～100
+不合法成績不加入串列
+最後輸出：
+所有有效成績
+人數
+總分
+平均
+最高分
+最低分
+及格人數
+不及格人數
+成績由高到低排序
+
+'''
+ClassScores = []
+num,sum,avg = 0,0,0
+MAX,min,Snum,Fnum = 0,100,0,0
+#ScoreSort = []
+while True:
+    x = int(input('輸入成績:'))
+    
+    if x == -1:
+        break
+    if x < 0 or x > 100:
+        print('請輸入有效數字')
+        continue
+    
+    ClassScores.append(x)
+    num += 1
+    sum += x
+    if num > 1:
+        avg = sum/num
+        
+    if x > MAX:
+        MAX = x
+    if x < min:
+        min = x
+    if x < 60:
+        Fnum += 1
+    if x >= 60:
+        Snum += 1
+
+        
+#所有成績
+print('所有成績:',ClassScores)
+print(f'人數:{num},總分:{sum},平均:{avg},最高分:{MAX},最低分:{min},\n\
+      及格人數:{Snum},不及格人數:{Fnum},')
+ClassScores.sort(reverse=True)
+
+print('成績排序:',ClassScores)
+
+
+
+
 #預判
 
 ClassScores = []
