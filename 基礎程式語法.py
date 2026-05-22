@@ -5,7 +5,7 @@ Created on Mon May 18 15:07:22 2026
 @author: USER
 """
 x = 1
-#20260518
+#%%0518_輸出
 #輸出
 '''
 \n換行
@@ -116,6 +116,7 @@ cost = eval(input('請輸入價格:'))
 dis = int(cost * 0.8)
 print('折扣後價格 = ',dis)
 
+#%%0518_input
 #----------------------------------------------------------
 
 '''
@@ -222,6 +223,7 @@ else:
     print('奇數')
 
 #==================================================
+#%%0520_迴圈
 #0520
 #迴圈
 for i in range(18,11,-1):
@@ -268,47 +270,7 @@ print(num)
 
 
 #----------------------------------------
-#圖形
-#正三角
-#靠左倒三角
-for i in range(5):
-    c = ''
-    for j in range(5 - i):
-        c += '*'
-    for j in range(i):
-        c += ' '
-    print(c)
 
-#靠右倒三角
-for i in range(5):
-    c = ''
-    for j in range(i):
-        c += ' '
-    for j in range(5 - i):
-        c += '*'    
-    print(c)
-
-#靠左正三角
-for i in range(5):
-    c = ''
-    for j in range(i):
-        c += '*'
-    for j in range(5 - i):
-        c += ' '    
-    print(c)
-    
-#靠右正三角
-for i in range(5):
-    c = ''
-    for j in range(5-i):
-        c += ' '
-    for j in range(i):
-        c += '*'
-    print(c)
-
-
-
-#---------------------------------------
 #while
 #1+2+3+..+100
 sum,b = 0,1
@@ -383,6 +345,7 @@ while 1:
 print('end')    
 
 #==============================================================
+#%%習題1
 #0520習題
 '''
 *輸入年齡計算票價如下:
@@ -402,7 +365,9 @@ print('年齡:%d，票價為:%d' % (ag,tp))
 
 
 
-#-------------------------------------
+#==============================================
+#%%九九乘法表
+#0521
 #乘法表
 for i in range(1,10):
     c = ''
@@ -410,18 +375,110 @@ for i in range(1,10):
         c += str(i) + '*' + str(j) + '=' + str(i*j) + ' '
     print(c)
 
+#t
+#ver1      
+for i in range(1,10):
+    for j in range(1,10):
+        print('% -7d' % i,'x',j,'=',i*j,sep='',end=' ')
+    print()
+#ver2
+for i in range(1,10):
+    for j in range(1,10):
+        print('%dx%d=%2d' % (i,j,i*j),'\t',sep='',end=' ')
+    print()
 
+#-------------------------------------------------
+#%%迴圈印圖形
+#圖形
+#正三角
+#靠左倒三角
+for i in range(5):
+    c = ''
+    for j in range(5 - i):
+        c += '*'
+    for j in range(i):
+        c += ' '
+    print(c)
 
+#靠右倒三角
+for i in range(5):
+    c = ''
+    for j in range(i):
+        c += ' '
+    for j in range(5 - i):
+        c += '*'    
+    print(c)
 
+#靠左正三角
+for i in range(5):
+    c = ''
+    for j in range(i):
+        c += '*'
+    for j in range(5 - i):
+        c += ' '    
+    print(c)
+    
+#靠右正三角
+for i in range(5):
+    c = ''
+    for j in range(5-i):
+        c += ' '
+    for j in range(i):
+        c += '*'
+    print(c)
 
+#---------------------------------------
+#%%綜合練習
+#三角形自訂堆疊數
+n = int(input('請輸入三角形高:'))
+for i in range(1,n+1):
+    for j in range(1,i+1):
+        print('*',end='')
+    print()
+    
+n = int(input('請輸入三角形高:'))
+for i in range(1,n+1):
+    for j in range(n+1,i,-1):
+        print('*',end='')
+    print()
+    
+n = int(input('請輸入三角形高:'))
+for i in range(1,n+1):
+    for j in range(1,n-i+1):
+        print(' ',end='')
+    for r in range(1,i+1):
+        print('*',end='')
+    print()
+    
+n = int(input('請輸入三角形高:'))
+for i in range(1,n+1):
+    for l in range(1,int((n+1)/2)):
+        print(' ')
+    for main in range(1,i+1):
+        print('*')
+    for r in range(1,int((n+1)/2)):
+        print(' ')
 
+#正三角
+n = int(input('請輸入三角形高:'))
+for a in range(1,n+1):
+    print(' '*(n-a)+'*' * (2*a-1))
 
+#倒三角
+n = int(input('請輸入三角形高:'))
+for a in range(1,n+1):
+    print(' ' * ((a-1)) + '*' * ((2*n) - (2*a-1)))
+    
+#Reversed
+n = int(input('請輸入三角形高:'))
+for a in reversed(range(1,n+1)):
+    print(' '*(n-a)+'*' * (2*a-1))
 
-
-
-
-
-
+n = int(input('請輸入三角形高:'))
+for i in range(1,2*n-2):
+    for j in range(1, i+1):
+        print('*',end = '')
+    print()
 
 
 
