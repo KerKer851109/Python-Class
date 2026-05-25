@@ -523,4 +523,224 @@ for Stui in ClassScores:
     for depS in Stui:
         break
 
+#%%0525集合
+set1 = set()
+print(set1)
+
+#建立集合
+set2={1,3,5}
+print(set2)
+#串列建立集合
+set3 = set([x for x in range(1,6)])
+print(set3)
+#數組建立集合
+set4 = set((6,7,8))
+print(set4)
+set5 = set((1,1,2,2,3,3,4,4))
+print(set5)
+#集合加入元素
+set6 = {1,5,8}
+set6.add(15)
+print(set6)
+#集合元素刪除
+set7 = {1,5,8}
+set7.remove(8)
+print(set7)
+#=============================================================
+#集合關係
+math = {'Kevin','Peter','Eric'}
+physics = {'Peter','Nelson','Tom'}
+#交集
+both = math & physics
+print(both)
+
+#聯集------------------
+Both = math | physics
+#union
+math.union(physics)
+print(Both)
+
+#差集-----------------
+#different
+dif = math - physics
+print(dif)
+Dif = math.difference(physics)
+print(Dif)
+
+#互斥
+sym = math ^ physics
+print(sym)
+
+Sym = math.symmetric_difference(physics)
+print(Sym)
+
+#集合to串列
+fruits = ['apple', 'banana', 'orange', 'apple','banana']
+print('原串列資料：', fruits)
+set2 = set(fruits)
+print('串列轉換為集合後：', set2)
+lst1 = list(set2)
+print('新串列資料：', lst1)
+for a in set2:
+    print(a)
+
+#set.clear():刪除集合元素
+lamgs = {'Kevin','Peter','Eric'}
+print(lamgs)
+result = lamgs.clear()
+print(result)
+
+#set.discard(ele)，可以刪除不再串列之元素
+lamgs = {'Kevin','Peter','Eric'}
+print(lamgs)
+lamgs.discard('Kevin')
+lamgs.discard('c')
+print(lamgs)
+
+#set.copy()
+#copy為建立新的串列和原串列為不同位址，產生變化後會與原本不同
+#使用 = 為相同位址，則產生變化後會與原本相同
+lamgs = {'Kevin','Peter','Eric'}
+Lamgs = lamgs.copy()
+LLamgs = lamgs
+Lamgs.add('Frank')
+LLamgs.add('Alex')
+print(lamgs)
+print(Lamgs)
+print(LLamgs)
+
+#set1.update(set2)
+a = {'Kevin','Peter','Eric'}
+b = {'Peter','Nelson','Tom'}
+
+a.update(b)
+print(a)
+print(b)
+
+
+#%%字典
+
+dict1 = {'香蕉':20,'蘋果':50,'橘子':30}
+print(dict1)
+print(dict1['蘋果'])
+print(dict1.get('蘋果'))
+
+#若key重複，後面會覆蓋前面，且沒有報錯
+dict2 = {'香蕉':20,'蘋果':50,'橘子':30,'香蕉':25}
+print(dict2)
+print(dict2['香蕉'])
+
+#使用輸入字串去查字典
+bt = {'A':'內向穩重','B':'外向樂觀','O':'自信堅強','OB':'聰明自然'}
+bn = input('請輸入查詢的血型:')
+blood = bt.get(bn)
+if blood == None:
+    print('無此血型')
+else:
+    print(bn+'此血型個性:'+bt[bn])
+
+#-------------------------------------------------------
+
+dict5 = {'香蕉':20,'蘋果':50,'橘子':30}
+dict5['橘子'] = 45
+print(dict5['橘子'])
+dict5['鳳梨'] = 40
+print(dict5)
+#-------------------------------------------------------
+
+dict6 = {'香蕉':20,'蘋果':50,'橘子':30}
+del dict6['蘋果']
+print(dict6)
+dict6.clear()
+print(dict6)
+del dict6
+#print(dict6)  無法列印不存在的字典
+#-------------------------------------------------------
+
+dict7 = {'香蕉':20,'蘋果':50,'橘子':30}
+print('香蕉' in dict7)
+print('鳳梨' not in dict7)
+#-------------------------------------------------------
+
+dict8 = {"李大年":88, "陳美玲":95, "張思涵":62}
+name = input("輸入學生姓名：")
+if name in dict8:  
+    print(name + "的成績為 " + str(dict8[name]))
+else:  
+    score = int(input("輸入學生分數："))
+    dict8[name] = score
+    print("字典內容：" + str(dict8))
+    
+print(dict8)
+
+#---------------------------------------------------
+datas = {'A001':['汽水',25],'A005':['公主麵',10],'A006':['口香糖',8],'A003':['冰棒',20]}
+num=input('請輸入貨號：')
+if num not in datas:
+    print(f'貨號：{num} 不存在')
+    name=input('請輸入品名：')
+    money=int(input('請輸入售價：'))
+    datas[num]=[name,money]
+d = datas.get(num)
+print(f'貨號：{num} 品名：{d[0]} 售價：{d[1]}元')
+#------------------------------------
+dict9 = {'香蕉':20,'蘋果':50,'橘子':30}
+allkeys = dict9.keys()
+print(allkeys)
+#print(allkeys[1])
+#keys()函數回傳為串列，以致傳出來的為dict_keys，以串列顯示而非字典
+lst1 = list(allkeys)
+print(lst1[1])
+type(lst1)
+#-------------------------------------------
+dict10 = {'金牌':28,'銀牌':36,'銅牌':33}
+keys10 = dict10.keys()
+lst10 = list(keys10)
+for i in lst10:
+    print(i + ':' + str(dict10[i]))
+#-------------------------------------------------------
+
+dict11 = {'香蕉':20,'蘋果':50,'橘子':30}
+total = dict11.items()
+print(total)
+lst3 = list(total)
+print(lst3[1])
+print(lst3[1][0])
+print(lst3[1][1])
+#-------------------------------------------------------
+
+sports = {'Tom':['籃球','美式足球'],
+                  'Simon':['棒球'],
+                  'James':['籃球','美式足球','棒球']}
+for name,fsport in sports.items():
+	print('%s 最喜歡的運動是：' % name)
+	for a in fsport:
+		print('',a)
+
+#-------------------------------------------------------
+
+user_data = {'Amy':{'lname':'陳', 'fname':'美玲', 'city':'台北市'},
+             'Simon':{'lname':'李', 'fname':'大年', 'city':'新北市'},
+             'Kelly':{'lname':'林', 'fname':'怡君', 'city':'桃園市'}}
+
+for ename, data in user_data.items():
+    print('%s 的基本資料為：' % ename)
+    cname = data['lname'] + data['fname']
+    print('姓名：', cname)
+    print('居住城市：', data['city'])
+    print()
+#-------------------------------------------------------
+
+user_data = {'Amy':{'lname':'陳', 'fname':'美玲', 'city':'台北市'},
+             'Simon':{'lname':'李', 'fname':'大年', 'city':'新北市'},
+             'Kelly':{'lname':'林', 'fname':'怡君', 'city':'桃園市'}}
+
+for ename, data in user_data.items():
+    print('%s 的基本資料為：' % ename)
+    cname = data['lname'] + data['fname']
+    print('姓名：', cname)
+    print('居住城市：', data['city'])
+    print()
+
+
 # %%================================================
